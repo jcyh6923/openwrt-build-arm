@@ -49,13 +49,36 @@ UPDATE_PACKAGE() {
     mv -- "${candidates[0]}" "./$target"
 }
 
+# 与 openwrt-build 保持一致：从 helloworld 提取 SSR Plus 相关包（含 mihomo）。
+UPDATE_SSR_PLUS() {
+    local staging="$package_tmp/helloworld"
+    local package_name target
+
+    git clone --depth=1 --single-branch --branch master \
+        "https://github.com/fw876/helloworld.git" "$staging"
+    printf '%s %s\n' "fw876/helloworld" \
+        "$(git -C "$staging" rev-parse HEAD)" >> ../custom-package-revisions.txt
+
+    for package_name in luci-app-ssr-plus shadowsocksr-libev dns2socks-rust mihomo; do
+        [[ -d "$staging/$package_name" ]] || continue
+        for target in "./$package_name" "../feeds/luci/applications/$package_name" \
+            "../feeds/packages/net/$package_name"; do
+            [[ ! -e "$target" && ! -L "$target" ]] || rm -rf -- "$target"
+        done
+        mv -- "$staging/$package_name" "./$package_name"
+    done
+}
+
 UPDATE_PACKAGE "argon" "jerrykuku/luci-theme-argon" "master"
 UPDATE_PACKAGE "argon-config" "jerrykuku/luci-app-argon-config" "master"
 UPDATE_PACKAGE "kucat" "sirpdboy/luci-theme-kucat" "master"
 UPDATE_PACKAGE "kucat-config" "sirpdboy/luci-app-kucat-config" "master"
+UPDATE_SSR_PLUS
 # UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
 UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "dev" "pkg"
+UPDATE_PACKAGE "luci-app-xupnpd" "jarod360/luci-app-xupnpd" "main"
+rm -f ./luci-app-xupnpd/root/etc/init.d/xupnpd
 # UPDATE_PACKAGE "luci-app-daed" "QiuSimons/luci-app-daed" "kix"
 
 # UPDATE_PACKAGE "passwall" "Openwrt-Passwall/openwrt-passwall" "main" "pkg"
