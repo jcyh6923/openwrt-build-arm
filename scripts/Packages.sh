@@ -77,7 +77,7 @@ UPDATE_SSR_PLUS
 # UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
 UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "dev" "pkg"
-UPDATE_PACKAGE "luci-app-xupnpd" "jarod360/luci-app-xupnpd" "main"
+UPDATE_PACKAGE "luci-app-xupnpd" "Kuron88/luci-app-xupnpd" "main"
 rm -f ./luci-app-xupnpd/root/etc/init.d/xupnpd
 # UPDATE_PACKAGE "luci-app-daed" "QiuSimons/luci-app-daed" "kix"
 
